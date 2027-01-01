@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_PATH: /app/data/ben-market.sqlite
+      CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      SEED_DEMO_DATA: "true"
+    ports:
+      - "4000:4000"
+    volumes:
+      - ben_market_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:1.27-alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  ben_market_data:
